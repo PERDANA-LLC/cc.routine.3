@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Zero-to-Hero guide on making passive MRR/ARR with Claude Code Routines + Remotion + YouTube Automation. Tips, tricks, hacks, case studies & ready-to-copy prompts." />
+<title>Claude Code Routines → MRR Machine | Zero-to-Hero Money Playbook 2026</title>
+
+<!--==============================================================
+  SINGLE-FILE WEBSITE — HTML + CSS + JS in one file
+  Topic: How to make passive MRR/ARR with Claude Code Routines,
+  YouTube Automation, and Remotion.
+==============================================================-->
+
+<style>
+/* ---------- Reset & Base ---------- */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{
+  font-family:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;
+  background:#0a0a0f;
+  color:#e6e6f0;
+  line-height:1.7;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:#ff7a59;text-decoration:none;transition:color .2s}
+a:hover{color:#ffb59c}
+
+/* ---------- Animated Background ---------- */
+.bg-gradient{
+  position:fixed;inset:0;z-index:-2;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255,122,89,.18) 0%, transparent 45%),
+    radial-gradient(circle at 80% 60%, rgba(122,89,255,.18) 0%, transparent 50%),
+    radial-gradient(circle at 50% 100%, rgba(89,255,200,.12) 0%, transparent 50%),
+    #0a0a0f;
+  animation:bgShift 20s ease infinite alternate;
+}
+@keyframes bgShift{
+  0%{filter:hue-rotate(0deg)}
+  100%{filter:hue-rotate(25deg)}
+}
+.grid-overlay{
+  position:fixed;inset:0;z-index:-1;
+  background-image:
+    linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+  background-size:60px 60px;
+  pointer-events:none;
+}
+
+/* ---------- Navigation ---------- */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:14px 5%;
+  background:rgba(10,10,15,.85);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(255,255,255,.06);
+  display:flex;justify-content:space-between;align-items:center;
+}
+.logo{
+  font-weight:800;font-size:1.15rem;
+  background:linear-gradient(90deg,#ff7a59,#ffd166);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  letter-spacing:-.5px;
+}
+.logo .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff7a59;margin-right:6px;animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.4);opacity:.6}}
+
+.nav-links{display:flex;gap:6px;list-style:none;flex-wrap:wrap}
+.nav-links a{
+  color:#bfbfd0;font-size:.85rem;padding:6px 12px;border-radius:8px;font-weight:500;
+}
+.nav-links a:hover{background:rgba(255,255,255,.06);color:#fff}
+.nav-toggle{display:none;background:none;border:none;color:#fff;font-size:1.5rem;cursor:pointer}
+@media(max-width:900px){
+  .nav-links{
+    position:absolute;top:100%;left:0;right:0;flex-direction:column;
+    background:#0a0a0f;border-top:1px solid rgba(255,255,255,.06);
+    padding:14px;gap:0;display:none;
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{padding:12px;border-bottom:1px solid rgba(255,255,255,.04)}
+  .nav-toggle{display:block}
+}
+
+/* ---------- Hero ---------- */
+header.hero{
+  min-height:100vh;display:flex;flex-direction:column;justify-content:center;
+  padding:140px 5% 80px;position:relative;
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 14px;border-radius:999px;
+  background:rgba(255,122,89,.12);border:1px solid rgba(255,122,89,.3);
+  color:#ffb59c;font-size:.78rem;font-weight:600;letter-spacing:.5px;
+  text-transform:uppercase;margin-bottom:24px;width:fit-content;
+}
+.eyebrow .live{width:8px;height:8px;border-radius:50%;background:#3ef590;box-shadow:0 0 10px #3ef590;animation:pulse 1.4s infinite}
+
+h1{
+  font-size:clamp(2.4rem,6vw,4.6rem);
+  font-weight:900;line-height:1.05;letter-spacing:-2px;
+  margin-bottom:28px;max-width:1100px;
+}
+.gradient-text{
+  background:linear-gradient(90deg,#ff7a59 0%,#ffd166 40%,#7a59ff 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-sub{
+  font-size:clamp(1.05rem,2vw,1.3rem);
+  color:#b8b8ce;max-width:780px;margin-bottom:38px;
+}
+.hero-meta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:42px}
+.meta-pill{
+  padding:8px 16px;border-radius:999px;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);
+  font-size:.8rem;color:#cfcfdf;
+}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap}
+.btn{
+  padding:14px 26px;border-radius:12px;font-weight:700;font-size:.95rem;
+  border:none;cursor:pointer;transition:all .25s;
+  display:inline-flex;align-items:center;gap:8px;
+}
+.btn-primary{
+  background:linear-gradient(90deg,#ff7a59,#ff5a3e);color:#fff;
+  box-shadow:0 8px 30px rgba(255,90,62,.4);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(255,90,62,.55)}
+.btn-ghost{
+  background:rgba(255,255,255,.05);color:#fff;
+  border:1px solid rgba(255,255,255,.15);
+}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+
+/* Hero stats grid */
+.hero-stats{
+  margin-top:60px;display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:18px;max-width:980px;
+}
+.stat-card{
+  padding:22px;border-radius:14px;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);
+  backdrop-filter:blur(10px);
+}
+.stat-num{
+  font-size:1.9rem;font-weight:800;
+  background:linear-gradient(90deg,#ff7a59,#ffd166);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  margin-bottom:6px;
+}
+.stat-label{font-size:.85rem;color:#a0a0b8}
+
+/* ---------- Section Base ---------- */
+section{padding:90px 5%;position:relative}
+.section-head{max-width:900px;margin:0 auto 60px;text-align:center}
+.section-tag{
+  font-size:.8rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  color:#ff7a59;margin-bottom:14px;display:block;
+}
+h2{
+  font-size:clamp(1.9rem,4vw,3rem);font-weight:800;
+  line-height:1.15;letter-spacing:-1px;margin-bottom:16px;
+}
+h3{font-size:1.35rem;font-weight:700;margin-bottom:12px;color:#fff}
+h4{font-size:1.05rem;font-weight:700;margin:18px 0 8px;color:#ffd9c9}
+p.lead{font-size:1.1rem;color:#b8b8ce;max-width:720px;margin:0 auto}
+.container{max-width:1200px;margin:0 auto}
+
+/* ---------- What is it (cards) ---------- */
+.what-grid{
+  display:grid;gap:24px;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+}
+.what-card{
+  padding:28px;border-radius:18px;
+  background:linear-gradient(160deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+  border:1px solid rgba(255,255,255,.08);
+  transition:transform .3s,border-color .3s;
+}
+.what-card:hover{transform:translateY(-4px);border-color:rgba(255,122,89,.4)}
+.what-icon{
+  width:50px;height:50px;border-radius:12px;
+  background:linear-gradient(135deg,#ff7a59,#ff5a3e);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.5rem;margin-bottom:18px;
+}
+.what-card p{color:#b0b0c5;font-size:.95rem}
+
+/* ---------- Roadmap (zero to hero) ---------- */
+.timeline{position:relative;max-width:900px;margin:0 auto;padding:20px 0}
+.timeline::before{
+  content:'';position:absolute;left:30px;top:0;bottom:0;width:2px;
+  background:linear-gradient(180deg,#ff7a59,#7a59ff);
+}
+.t-item{
+  position:relative;padding:0 0 50px 80px;
+}
+.t-item::before{
+  content:attr(data-step);
+  position:absolute;left:0;top:0;
+  width:60px;height:60px;border-radius:50%;
+  background:linear-gradient(135deg,#ff7a59,#ff5a3e);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:1.1rem;color:#fff;
+  box-shadow:0 0 0 5px #0a0a0f, 0 8px 25px rgba(255,90,62,.4);
+  z-index:2;
+}
+.t-content{
+  padding:22px 26px;border-radius:14px;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);
+}
+.t-content .level{
+  font-size:.7rem;font-weight:700;color:#3ef590;letter-spacing:1.5px;
+  text-transform:uppercase;margin-bottom:6px;display:inline-block;
+}
+.t-content ul{margin-top:12px;padding-left:20px;color:#b0b0c5}
+.t-content ul li{margin-bottom:6px;font-size:.92rem}
+
+/* ---------- Money Playbooks ---------- */
+.playbook-grid{
+  display:grid;gap:24px;
+  grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+}
+.playbook{
+  padding:28px;border-radius:18px;
+  background:linear-gradient(160deg, rgba(122,89,255,.08), rgba(255,255,255,.02));
+  border:1px solid rgba(255,255,255,.08);
+  position:relative;overflow:hidden;
+}
+.playbook::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,#ff7a59,#7a59ff);
+}
+.playbook .difficulty{
+  position:absolute;top:18px;right:18px;
+  padding:4px 10px;border-radius:6px;font-size:.7rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:1px;
+}
+.diff-easy{background:rgba(62,245,144,.15);color:#3ef590;border:1px solid rgba(62,245,144,.3)}
+.diff-med{background:rgba(255,209,102,.15);color:#ffd166;border:1px solid rgba(255,209,102,.3)}
+.diff-hard{background:rgba(255,90,62,.15);color:#ff7a59;border:1px solid rgba(255,90,62,.3)}
+
+.playbook h3{margin-right:90px;margin-bottom:14px}
+.playbook .income-est{
+  display:inline-block;padding:6px 12px;border-radius:8px;
+  background:rgba(62,245,144,.1);border:1px solid rgba(62,245,144,.25);
+  color:#3ef590;font-weight:700;font-size:.85rem;margin-bottom:14px;
+}
+.playbook p{color:#b0b0c5;font-size:.92rem;margin-bottom:14px}
+.playbook .steps{
+  background:rgba(0,0,0,.3);padding:14px;border-radius:10px;
+  font-size:.85rem;border-left:3px solid #ff7a59;
+}
+.playbook .steps strong{color:#ffd166}
+.playbook .steps ol{margin-left:18px;margin-top:8px;color:#cfcfdf}
+.playbook .steps li{margin-bottom:5px}
+
+/* ---------- Code blocks ---------- */
+.code-block{
+  background:#0d0d18;border:1px solid rgba(255,255,255,.08);
+  border-radius:12px;padding:20px;margin:20px 0;
+  font-family:'JetBrains Mono','Fira Code',monospace;
+  font-size:.85rem;color:#e6e6f0;overflow-x:auto;
+  position:relative;
+}
+.code-block .lang-tag{
+  position:absolute;top:10px;right:14px;
+  font-size:.7rem;color:#ff7a59;font-weight:700;letter-spacing:1px;
+  text-transform:uppercase;
+}
+.code-block pre{white-space:pre-wrap}
+.code-block .comment{color:#6a6a85}
+.code-block .keyword{color:#ff7a59}
+.code-block .string{color:#3ef590}
+.copy-btn{
+  position:absolute;bottom:10px;right:10px;
+  padding:6px 12px;font-size:.7rem;font-weight:700;
+  background:rgba(255,122,89,.2);border:1px solid rgba(255,122,89,.4);
+  color:#ff7a59;border-radius:6px;cursor:pointer;transition:all .2s;
+}
+.copy-btn:hover{background:#ff7a59;color:#fff}
+
+/* ---------- Tabs ---------- */
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:24px;border-bottom:1px solid rgba(255,255,255,.08)}
+.tab-btn{
+  padding:12px 22px;background:none;border:none;color:#a0a0b8;
+  cursor:pointer;font-size:.95rem;font-weight:600;
+  border-bottom:2px solid transparent;transition:all .2s;
+}
+.tab-btn.active{color:#ff7a59;border-bottom-color:#ff7a59}
+.tab-content{display:none;animation:fadeIn .4s}
+.tab-content.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ---------- Tips/Tricks/Hacks Grid ---------- */
+.tip-grid{
+  display:grid;gap:18px;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+}
+.tip-card{
+  padding:22px;border-radius:14px;
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);
+  border-left:4px solid #ff7a59;
+  transition:transform .25s, border-color .25s;
+}
+.tip-card:hover{transform:translateY(-3px);border-left-color:#ffd166}
+.tip-card .tag{
+  font-size:.7rem;font-weight:700;letter-spacing:1.5px;
+  text-transform:uppercase;color:#ff7a59;margin-bottom:8px;display:block;
+}
+.tip-card h4{margin:0 0 8px;color:#fff;font-size:1.05rem}
+.tip-card p{color:#b0b0c5;font-size:.9rem}
+
+.tip-card.trick{border-left-color:#7a59ff}
+.tip-card.trick .tag{color:#a285ff}
+.tip-card.hack{border-left-color:#3ef590}
+.tip-card.hack .tag{color:#3ef590}
+.tip-card.avoid{border-left-color:#ff4757}
+.tip-card.avoid .tag{color:#ff6b7a}
+.tip-card.best{border-left-color:#ffd166}
+.tip-card.best .tag{color:#ffd166}
+
+/* ---------- Case Studies ---------- */
+.case-grid{
+  display:grid;gap:24px;
+  grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+}
+.case-card{
+  padding:28px;border-radius:18px;
+  background:linear-gradient(160deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+  border:1px solid rgba(255,255,255,.08);
+  position:relative;
+}
+.case-revenue{
+  font-size:1.8rem;font-weight:800;
+  background:linear-gradient(90deg,#3ef590,#ffd166);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  margin-bottom:6px;
+}
+.case-card h3{font-size:1.15rem;margin-bottom:12px}
+.case-card .summary{color:#b0b0c5;font-size:.92rem;margin-bottom:16px}
+.case-card .stack{
+  display:flex;gap:6px;flex-wrap:wrap;margin-top:16px;
+}
+.stack-tag{
+  padding:4px 10px;border-radius:6px;font-size:.72rem;font-weight:600;
+  background:rgba(255,255,255,.06);color:#cfcfdf;border:1px solid rgba(255,255,255,.08);
+}
+
+/* ---------- FAQ ---------- */
+.faq{max-width:900px;margin:0 auto}
+.faq-item{
+  margin-bottom:14px;border-radius:12px;
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);
+  overflow:hidden;transition:border-color .2s;
+}
+.faq-item:hover{border-color:rgba(255,122,89,.3)}
+.faq-q{
+  padding:20px 24px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;
+  font-weight:600;font-size:1.02rem;color:#fff;user-select:none;
+}
+.faq-q:hover{color:#ff7a59}
+.faq-icon{
+  width:24px;height:24px;border-radius:50%;
+  background:rgba(255,122,89,.15);color:#ff7a59;
+  display:flex;align-items:center;justify-content:center;font-size:1.2rem;
+  transition:transform .3s;
+  flex-shrink:0;margin-left:14px;
+}
+.faq-item.open .faq-icon{transform:rotate(45deg)}
+.faq-a{
+  max-height:0;overflow:hidden;transition:max-height .35s ease, padding .35s ease;
+  padding:0 24px;color:#b0b0c5;font-size:.95rem;
+}
+.faq-item.open .faq-a{max-height:600px;padding:0 24px 22px}
+
+/* ---------- Calculator widget ---------- */
+.calc-widget{
+  max-width:760px;margin:0 auto;padding:36px;border-radius:20px;
+  background:linear-gradient(160deg, rgba(122,89,255,.12), rgba(255,122,89,.08));
+  border:1px solid rgba(255,255,255,.1);
+}
+.calc-row{
+  display:flex;gap:16px;align-items:center;margin-bottom:20px;flex-wrap:wrap;
+}
+.calc-row label{flex:1;min-width:180px;color:#cfcfdf;font-weight:500;font-size:.95rem}
+.calc-row input{
+  flex:1;min-width:180px;padding:10px 14px;border-radius:8px;
+  background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.1);
+  color:#fff;font-size:1rem;font-family:inherit;
+}
+.calc-row input:focus{outline:none;border-color:#ff7a59}
+.calc-result{
+  margin-top:24px;padding:24px;border-radius:14px;
+  background:rgba(0,0,0,.3);text-align:center;
+}
+.calc-amount{
+  font-size:3rem;font-weight:900;
+  background:linear-gradient(90deg,#3ef590,#ffd166);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.calc-period{color:#b0b0c5;font-size:.95rem;margin-top:6px}
+
+/* ---------- Resources ---------- */
+.resource-grid{
+  display:grid;gap:16px;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+}
+.resource-card{
+  padding:20px;border-radius:12px;display:block;
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);
+  transition:all .25s;
+}
+.resource-card:hover{
+  transform:translateY(-3px);border-color:#ff7a59;
+  background:rgba(255,122,89,.06);
+}
+.resource-card .res-type{
+  font-size:.7rem;font-weight:700;letter-spacing:1.5px;
+  text-transform:uppercase;color:#ff7a59;margin-bottom:6px;
+}
+.resource-card h4{font-size:.95rem;color:#fff;margin:0 0 6px}
+.resource-card p{color:#a0a0b8;font-size:.82rem}
+
+/* ---------- Footer ---------- */
+footer{
+  padding:60px 5% 40px;border-top:1px solid rgba(255,255,255,.06);
+  text-align:center;color:#7a7a92;
+}
+footer p{margin-bottom:10px;font-size:.9rem}
+footer .disclaim{font-size:.78rem;color:#5a5a72;max-width:760px;margin:20px auto 0;line-height:1.6}
+
+/* ---------- Reveal Animation ---------- */
+.reveal{opacity:0;transform:translateY(30px);transition:all .7s cubic-bezier(.23,1,.32,1)}
+.reveal.in{opacity:1;transform:translateY(0)}
+
+/* ---------- Scrollbar ---------- */
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#0a0a0f}
+::-webkit-scrollbar-thumb{background:#2a2a3a;border-radius:5px}
+::-webkit-scrollbar-thumb:hover{background:#ff7a59}
+
+/* ---------- Mobile tweaks ---------- */
+@media(max-width:600px){
+  section{padding:60px 5%}
+  .timeline::before{left:20px}
+  .t-item{padding-left:60px}
+  .t-item::before{width:44px;height:44px;font-size:.9rem}
+  .calc-widget{padding:22px}
+  .calc-amount{font-size:2.2rem}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ============== ANIMATED BACKGROUND ============== -->
+<div class="bg-gradient"></div>
+<div class="grid-overlay"></div>
+
+<!-- ============== NAVIGATION ============== -->
+<nav>
+  <div class="logo"><span class="dot"></span>Routine.Money</div>
+  <button class="nav-toggle" aria-label="Toggle menu">☰</button>
+  <ul class="nav-links">
+    <li><a href="#what">What</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+    <li><a href="#playbooks">Playbooks</a></li>
+    <li><a href="#prompts">Prompts</a></li>
+    <li><a href="#tips">Tips & Hacks</a></li>
+    <li><a href="#avoid">Avoid</a></li>
+    <li><a href="#cases">Cases</a></li>
+    <li><a href="#calc">Calculator</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+</nav>
+
+<!-- ============== HERO ============== -->
+<header class="hero">
+  <div class="container">
+    <span class="eyebrow"><span class="live"></span>Updated April 2026 · Research Preview</span>
+    <h1>The Zero-to-Hero Playbook for Turning <span class="gradient-text">Claude Code Routines</span> Into Passive MRR &amp; ARR.</h1>
+    <p class="hero-sub">A no-fluff field manual to print money with Anthropic's new Routines feature, Remotion video automation, and faceless YouTube channels — including the exact prompts, low-hanging fruit playbooks, real revenue case studies, hacks, things to avoid, and a built-in income calculator.</p>
+
+    <div class="hero-meta">
+      <span class="meta-pill">⚡ 9 Money Playbooks</span>
+      <span class="meta-pill">🛠️ 12 Copy-Paste Prompts</span>
+      <span class="meta-pill">🎬 Remotion + Claude Skills</span>
+      <span class="meta-pill">📺 YouTube Automation</span>
+      <span class="meta-pill">💰 Real $/Day Numbers</span>
+    </div>
+
+    <div class="cta-row">
+      <a href="#roadmap" class="btn btn-primary">Start the Zero-to-Hero Path →</a>
+      <a href="#playbooks" class="btn btn-ghost">Skip to the Money 💸</a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat-card reveal">
+        <div class="stat-num">$273</div>
+        <div class="stat-label">/day passive target with the directory playbook</div>
+      </div>
+      <div class="stat-card reveal">
+        <div class="stat-num">$20-40</div>
+        <div class="stat-label">RPM range for 3D-animated faceless niches</div>
+      </div>
+      <div class="stat-card reveal">
+        <div class="stat-num">24/7</div>
+        <div class="stat-label">Routines run on Anthropic's cloud — laptop closed</div>
+      </div>
+      <div class="stat-card reveal">
+        <div class="stat-num">17+</div>
+        <div class="stat-label">Claude Skills already proven to generate revenue</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============== WHAT IS IT ============== -->
+<section id="what">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-tag">The Stack</span>
+      <h2>What you're actually working with.</h2>
+      <p class="lead">Three pieces. Stitched together correctly, they become an unattended income engine. Claude Code Routines launched in research preview on April 14, 2026 — this is the inflection point.</p>
+    </div>
+
+    <div class="what-grid">
+      <div class="what-card reveal">
+        <div class="what-icon">🤖</div>
+        <h3>Claude Code Routines</h3>
+        <p>Saved configurations (prompt + repo + connected tools) that run <strong>autonomously on Anthropic's cloud</strong> — not your machine. Triggered by schedule, GitHub event, or API call. Persistent across sessions. Your AI works while you sleep.</p>
+      </div>
+      <div class="what-card reveal">
+        <div class="what-icon">🎬</div>
+        <h3>Remotion + Claude Skill</h3>
+        <p>Remotion is an open-source React framework that lets you <strong>build videos with code</strong>. Anthropic's official Remotion Skill turns Claude into your AI editor — describe a video, get an MP4. Free, unlimited, no watermark.</p>
+      </div>
+      <div class="what-card reveal">
+        <div class="what-icon">📺</div>
+        <h3>YouTube Faceless Channels</h3>
+        <p>The distribution layer. Daily Dose of Internet pulls <strong>$138K–$388K/month</strong>. Fern (3D crime docs) does ~$80K/month. Faceless channels in finance/tech/AI earn $4–$10 RPM; 3D animation niches hit $20–$40 RPM.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== ZERO TO HERO ROADMAP ============== -->
+<section id="roadmap">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-tag">Zero → Hero</span>
+      <h2>The 7-stage roadmap from $0 to recurring revenue.</h2>
+      <p class="lead">Don't skip stages. Every shortcut here was earned by someone losing money first. Each step takes 1–7 days max — total path: ~30 days to first dollar, ~90 days to repeatable MRR.</p>
+    </div>
+
+    <div class="timeline">
+      <div class="t-item reveal" data-step="0">
+        <div class="t-content">
+          <span class="level">Day 0 · Setup</span>
+          <h3>Get the tools, set the foundation.</h3>
+          <ul>
+            <li>Subscribe to Claude Pro or Claude Code (paid plan required for Routines &amp; Skills).</li>
+            <li>Install Node.js (v20+) and the Claude Code CLI.</li>
+            <li>Connect: Gmail, Slack, GitHub, Google Drive, Notion via <em>Customize → Connectors</em>.</li>
+            <li>Create a free Vercel + Stripe account. Open a Buy-Me-A-Coffee or Lemon Squeezy account for instant monetization.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="t-item reveal" data-step="1">
+        <div class="t-content">
+          <span class="level">Week 1 · Mindset</span>
+          <h3>Pick ONE tiny niche &amp; ONE format.</h3>
+          <ul>
+            <li>"AI doesn't make money — solving people's problems makes money. AI is just the tool." (Reddit r/Entrepreneur, 2026).</li>
+            <li>Niche down hard: not "finance" → "DCF calculators for SaaS founders." Not "AI" → "newsletter sentiment digests for crypto traders."</li>
+            <li>Pick ONE format: directory, micro-tool, faceless YouTube channel, or Claude Skill product. Don't mix until $1K MRR.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="t-item reveal" data-step="2">
+        <div class="t-content">
+          <span class="level">Week 1-2 · First Routine</span>
+          <h3>Build your first scheduled Routine.</h3>
+          <ul>
+            <li>Go to <code>claude.ai/code/routines</code> → New Routine → choose "Remote".</li>
+            <li>Or run <code>/schedule</code> from a Claude Code session.</li>
+            <li>Use a "research + summary + Slack delivery" template. Run manually with "Run now" before scheduling.</li>
+            <li>Goal: produce a useful artifact (a digest, a script, a JSON file) every single day, automatically.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="t-item reveal" data-step="3">
+        <div class="t-content">
+          <span class="level">Week 2-3 · Asset Build</span>
+          <h3>Ship a "Growth Asset" or content engine.</h3>
+          <ul>
+            <li><strong>Path A (SaaS):</strong> Build a micro-tool with Claude Code (calculator, generator, niche search). Deploy to Vercel. Add Stripe.</li>
+            <li><strong>Path B (Content):</strong> Run <code>npx create-video@latest</code> → install Remotion + TailwindCSS + Skills → use Claude as your video editor.</li>
+            <li><strong>Path C (Skill product):</strong> Package a Claude Skill, host on Agent37 / claudeskillsmarket.com, set Stripe paywall.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="t-item reveal" data-step="4">
+        <div class="t-content">
+          <span class="level">Week 3-4 · Automation</span>
+          <h3>Chain Routines into a content factory.</h3>
+          <ul>
+            <li>Routine 1: Research trending topics in your niche → output Markdown brief.</li>
+            <li>Routine 2: Convert brief → Remotion video script + voice script.</li>
+            <li>Routine 3: Render video via Remotion CLI on a server → upload to YouTube via API → schedule.</li>
+            <li>Hook them with Routine 1's output triggering Routine 2 via GitHub commit or webhook.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="t-item reveal" data-step="5">
+        <div class="t-content">
+          <span class="level">Week 4-8 · Distribution</span>
+          <h3>Plant your asset where it gets found.</h3>
+          <ul>
+            <li>SEO: make every micro-tool/directory rank for one long-tail keyword. Build internal links.</li>
+            <li>Use micro-influencers on TikTok/YouTube to spike initial traffic (signals to Google your asset is valuable).</li>
+            <li>Faceless channels need <strong>~39% more uploads than face channels</strong> to hit 1K subs + 4K watch hours. Plan for 60–80 videos before serious revenue.</li>
+            <li>Cross-post YouTube → TikTok → Pinterest. Pinterest faceless tutorials average <strong>$8.40+ CPM</strong>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="t-item reveal" data-step="6">
+        <div class="t-content">
+          <span class="level">Month 3+ · Scale to MRR</span>
+          <h3>Convert traffic → recurring revenue.</h3>
+          <ul>
+            <li>Add a $9–$29/mo subscription tier on your tool ("100 heavy runs/month" guardrail model).</li>
+            <li>Or: usage-based credits ($X for 100 runs) — best for spiky workloads.</li>
+            <li>Or: enterprise license ($1K–$10K/year) for sensitive niches (legal, medical, finance).</li>
+            <li>Spawn variants: each Routine becomes a template. Each template = a new product. Repeat.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== MONEY PLAYBOOKS ============== -->
+<section id="playbooks">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-tag">The Money</span>
+      <h2>9 low-hanging-fruit playbooks, ranked by effort vs. reward.</h2>
+      <p class="lead">Every playbook below is based on documented strategies. Numbers cited are real public reports — your mileage will vary, of course.</p>
+    </div>
+
+    <div class="playbook-grid">
+
+      <div class="playbook reveal">
+        <span class="difficulty diff-easy">Easy</span>
+        <h3>① Daily Newsletter Digest</h3>
+        <span class="income-est">💰 $500–$3K MRR</span>
+        <p>A Routine reads RSS + X + Reddit every morning, summarizes a niche (AI tools, crypto, GovTech), emails subscribers via Substack/Beehiiv. You charge $5–$15/mo.</p>
+        <div class="steps">
+          <strong>Stack:</strong> Routine (schedule trigger) + Beehiiv API + Stripe.
+          <ol>
+            <li>Pick boring B2B niche (e.g. "EU AI Act updates").</li>
+            <li>Routine summarizes 20 sources at 6 AM.</li>
+            <li>Auto-publishes to Beehiiv with paid tier.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="playbook reveal">
+        <span class="difficulty diff-easy">Easy</span>
+        <h3>② Niche Directory Site</h3>
+        <span class="income-est">💰 $273/day target</span>
+        <p>The "Growth Asset" play. Claude Code builds a niche directory (e.g. "Top vegan dentists in Berlin", "Indie hacker tools 2026"). Ranks on Google. Monetize via Stripe-powered "featured listing" subscriptions + affiliate links.</p>
+        <div class="steps">
+          <strong>Stack:</strong> Claude Code + Vercel + Stripe + Stormy AI for influencer outreach.
+          <ol>
+            <li>Find niche with 500+ companies and weak existing directories.</li>
+            <li>Scrape with Routine, deploy in &lt;1 hour.</li>
+            <li>Charge $29–$99/mo for featured slots.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="playbook reveal">
+        <span class="difficulty diff-med">Medium</span>
+        <h3>③ Faceless YouTube Channel (Claude + Remotion)</h3>
+        <span class="income-est">💰 $20–$40 RPM possible</span>
+        <p>Routines write scripts → ElevenLabs voices → Remotion renders → upload to YouTube. Best niches in 2026: finance/tech/AI ($4–$10 RPM) and 3D animation ($20–$40 RPM). Daily Dose of Internet earns $138K–$388K/mo.</p>
+        <div class="steps">
+          <strong>Stack:</strong> Routines + Remotion Skill + ElevenLabs + YouTube Data API.
+          <ol>
+            <li><code>npx create-video@latest</code> with Skills enabled.</li>
+            <li>Routine: "Research trending {niche} → script → render."</li>
+            <li>Plan ~80 uploads to monetization threshold.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="playbook reveal">
+        <span class="difficulty diff-easy">Easy</span>
+        <h3>④ Productized Claude Skill</h3>
+        <span class="income-est">💰 $19–$99/mo per skill</span>
+        <p>Build a Claude Skill that does one annoying job (cold-email personalization, contract review, SEO audits). Host as a SaaS via Agent37 — never give the source files away. Hosted runtime + Stripe paywall = cash.</p>
+        <div class="steps">
+          <strong>Stack:</strong> Claude Code skill-creator + Agent37 (hosted runtime) + Stripe.
+          <ol>
+            <li>Pick a job an agency charges $200/hr for.</li>
+            <li>Wrap as a Skill with clear inputs/outputs.</li>
+            <li>Subscription with guardrails: "$29/mo, 100 heavy runs."</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="playbook reveal">
+        <span class="difficulty diff-easy">Easy</span>
+        <h3>⑤ Micro-SaaS Calculators &amp; Generators</h3>
+        <span class="income-est">💰 $10K+ in 30 days possible</span>
+        <p>One developer made $15K building 5 small AI tools in 30 days. Pick a single annoying calculation (mortgage refi, ROAS, Kubernetes resource sizer). Ship in 4 hours for ~$20 of credits.</p>
+        <div class="steps">
+          <strong>Stack:</strong> Claude Code + Next.js + Vercel + Stripe.
+          <ol>
+            <li>Identify one specific calc the audience pays for.</li>
+            <li>Free tier with watermark/limit; paid removes it.</li>
+            <li>SEO target: "{calc name} {audience}".</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="playbook reveal">
+        <span class="difficulty diff-med">Medium</span>
+        <h3>⑥ Remotion Video Templates Marketplace</h3>
+        <span class="income-est">💰 $50–$500 per template</span>
+        <p>Build 20+ Remotion templates (logo intros, product promos, social loops). Sell on your site or as add-ons inside an existing video editor SaaS (typeframes.com is the case study).</p>
+        <div class="steps">
+          <strong>Stack:</strong> Remotion + Claude Code + Gumroad / Lemon Squeezy.
+          <ol>
+            <li>Use Claude to ideate 100 template variations.</li>
+            <li>Render thumbnails + preview videos automatically.</li>
+            <li>Sell template packs by industry vertical.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="playbook reveal">
+        <span class="difficulty diff-med">Medium</span>
+        <h3>⑦ Done-For-You Video Service (Agency-in-a-Box)</h3>
+        <span class="income-est">💰 $500–$5K/client/mo</span>
+        <p>Sell branded short-form video as a subscription to local businesses, real-estate agents, course creators. They send brief → Routine produces 4 videos/month → recurring revenue. Margins 90%+.</p>
+        <div class="steps">
+          <strong>Stack:</strong> Routine (API trigger) + Remotion + ElevenLabs + Notion intake form.
+          <ol>
+            <li>Sell to one niche (e.g. dentists) at $497/mo.</li>
+            <li>API trigger fires Routine on form submission.</li>
+            <li>Deliver 4 videos to client Drive folder.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="playbook reveal">
+        <span class="difficulty diff-hard">Advanced</span>
+        <h3>⑧ Auto-Maintained Indie SaaS Portfolio</h3>
+        <span class="income-est">💰 $5K–$50K MRR (compounded)</span>
+        <p>Operate 10+ tiny SaaS apps. Routines triggered by GitHub events run tests, fix bugs, update dependencies, ship features overnight. One developer + Routines = a 5-person team. Compound the portfolio.</p>
+        <div class="steps">
+          <strong>Stack:</strong> Routines (GitHub trigger) + Sentry + Vercel + Stripe.
+          <ol>
+            <li>Each app gets a "maintenance routine" + "growth routine".</li>
+            <li>Maintenance: dep updates, bug triage, perf reports.</li>
+            <li>Growth: SEO content, changelog, feature roadmap autopilot.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="playbook reveal">
+        <span class="difficulty diff-hard">Advanced</span>
+        <h3>⑨ Affiliate Content Empire on Autopilot</h3>
+        <span class="income-est">💰 $1K–$30K/mo</span>
+        <p>Routines scrape product launches → generate review pages with affiliate links (Amazon, Impact, ShareASale). Auto-publish to programmatic SEO sites. Combine with faceless YouTube reviews rendered via Remotion.</p>
+        <div class="steps">
+          <strong>Stack:</strong> Routines + headless CMS + affiliate APIs + Remotion + YouTube.
+          <ol>
+            <li>Pick category with high commissions (software, finance).</li>
+            <li>Routine fetches new products, writes 1500-word review.</li>
+            <li>Companion video auto-rendered &amp; embedded.</li>
+          </ol>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============== EXAMPLE PROMPTS / CODE ============== -->
+<section id="prompts">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-tag">Copy &amp; Paste</span>
+      <h2>Real prompts &amp; commands you can use today.</h2>
+      <p class="lead">All of these are plug-and-play. Replace the bracketed bits and ship.</p>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="t1">🤖 First Routine</button>
+      <button class="tab-btn" data-tab="t2">🎬 Remotion Setup</button>
+      <button class="tab-btn" data-tab="t3">📺 YT Automation</button>
+      <button class="tab-btn" data-tab="t4">💵 Skill Monetization</button>
+    </div>
+
+    <div class="tab-content active" id="t1">
+      <h3>The "Daily Niche Digest" Routine — your first money maker.</h3>
+      <p style="color:#b0b0c5;margin-bottom:14px">Copy this whole prompt into <code>claude.ai/code/routines</code> → New Routine. Set trigger = Scheduled, daily 6 AM.</p>
+      <div class="code-block">
+        <span class="lang-tag">Routine Prompt</span>
+        <pre><span class="comment"># NAME: Daily {NICHE} Digest</span>
+<span class="comment"># TRIGGER: Schedule, every day 06:00 UTC</span>
+
+You are my research analyst for the niche: <span class="string">"{NICHE}"</span>
+(example: "Indie SaaS launches for solo founders").
+
+STEPS:
+1. Use the web search tool to find the top 15 stories
+   from the last 24 hours about {NICHE}.
+2. Filter to the 5 most actionable for my audience:
+   solo founders trying to hit $5K MRR.
+3. For each story, write:
+   - Headline (8-12 words, curiosity-driven)
+   - 2-sentence summary
+   - Why it matters (1 sentence)
+   - Source URL
+4. Format the output as Markdown.
+5. Send the final digest to Slack channel #digest
+   AND save to my Notion DB "Daily Digest" with today's date.
+6. If a story scores 9/10 on virality, also draft an
+   X post (under 280 chars) and save to Notion as "viral candidate".
+
+Output language: English. Tone: punchy, no fluff.</pre>
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+      </div>
+      <p style="color:#a0a0b8;font-size:.88rem;margin-top:14px">💡 <strong>Hack:</strong> Add a step "If today is Friday, also generate a weekly recap and email subscribers via Beehiiv API". One Routine → newsletter business.</p>
+    </div>
+
+    <div class="tab-content" id="t2">
+      <h3>Remotion + Claude Code — official setup (from Remotion docs).</h3>
+      <div class="code-block">
+        <span class="lang-tag">Bash</span>
+        <pre><span class="comment"># 1. Bootstrap a new video project</span>
+<span class="keyword">npx</span> create-video@latest
+
+<span class="comment"># Recommended choices when prompted:</span>
+<span class="comment">#   - Template: Blank</span>
+<span class="comment">#   - Tailwind:  Yes</span>
+<span class="comment">#   - Skills:    Yes  &lt;-- this is the Claude integration</span>
+
+<span class="keyword">cd</span> my-video
+<span class="keyword">npm</span> install
+<span class="keyword">npm</span> run dev      <span class="comment"># preview at localhost:3000</span>
+
+<span class="comment"># 2. In a separate terminal, start Claude inside the project</span>
+<span class="keyword">cd</span> my-video
+claude
+
+<span class="comment"># 3. Now prompt your video, e.g.:</span>
+<span class="comment">#   "Build a 30-second explainer about Claude Routines.</span>
+<span class="comment">#    Black bg, orange accents, animated stats from this data:</span>
+<span class="comment">#    [paste your data]. Use TailwindCSS. Add fade-in scenes."</span></pre>
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+      </div>
+      <p style="color:#a0a0b8;font-size:.88rem;margin-top:14px">💡 <strong>Trick:</strong> After Claude builds, run <code>npx remotion render</code> from CLI to get an MP4. Wire that into a Routine and you have unattended video production.</p>
+    </div>
+
+    <div class="tab-content" id="t3">
+      <h3>End-to-end YouTube automation Routine.</h3>
+      <div class="code-block">
+        <span class="lang-tag">Routine Prompt</span>
+        <pre><span class="comment"># NAME: Faceless YouTube Pipeline</span>
+<span class="comment"># TRIGGER: Schedule, every Mon/Wed/Fri 02:00 UTC</span>
+<span class="comment"># REPO: yourgithub/yt-automation (Remotion project)</span>
+
+You are my faceless YouTube production team. Niche: <span class="string">"{NICHE}"</span>.
+Style: 60-90 second educational shorts, bold text, b-roll background.
+
+PIPELINE:
+1. RESEARCH
+   - Pull top 5 trending searches in {NICHE} (last 7 days).
+   - Pick the one with the BEST hook potential.
+
+2. SCRIPT
+   - Write a 150-word script with:
+     * 3-second hook
+     * 3 facts/tips
+     * Strong CTA: "Subscribe for daily {NICHE}"
+
+3. ASSETS
+   - Generate ElevenLabs voice (voice_id: "21m00Tcm4TlvDq8ikWAM").
+   - Save MP3 to /audio/today.mp3 in repo.
+   - Pick 3 stock b-roll clips from Pexels API.
+
+4. RENDER
+   - Update src/Composition.tsx with the script + audio.
+   - Run: npx remotion render Composition out/today.mp4
+   - Confirm file size &gt; 1MB.
+
+5. UPLOAD
+   - Use YouTube Data API v3 to upload out/today.mp4.
+   - Title: hook + " #shorts"
+   - Description: 3 hashtags + my channel CTA.
+   - Schedule for 17:00 local time.
+
+6. REPORT
+   - Send Slack message to #youtube with:
+     uploaded title, scheduled time, video ID URL.</pre>
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+      </div>
+      <p style="color:#a0a0b8;font-size:.88rem;margin-top:14px">💡 <strong>Hack:</strong> Each successful video = data point. Add Step 7: "Read last 30 days of analytics via YT API, adjust hook formula." Self-improving channel.</p>
+    </div>
+
+    <div class="tab-content" id="t4">
+      <h3>Productize a Skill — pricing &amp; paywall pattern.</h3>
+      <div class="code-block">
+        <span class="lang-tag">Strategy</span>
+        <pre><span class="comment">// Three pricing models that work for Claude Skills</span>
+<span class="comment">// (source: Agent37 monetization framework)</span>
+
+<span class="keyword">MODEL 1 — Subscription with Guardrails  (default for SaaS)</span>
+   $29/mo  →  100 heavy runs OR 500 messages
+   Soft limit: degrade to lighter model after threshold
+   ✅ Predictable revenue, easy to communicate
+
+<span class="keyword">MODEL 2 — Usage-Based Credits  (for spiky workloads)</span>
+   100 credits = $19  (1 credit = 1 light run, 10 credits = 1 heavy)
+   Bulk: 1000 credits = $149
+   ✅ Loved by agencies who hate monthly subs
+
+<span class="keyword">MODEL 3 — Enterprise License  (for sensitive data)</span>
+   $1K-$10K / year
+   Includes: dedicated workspace, audit logs, SSO, custom integrations
+   ✅ Highest LTV, fewest customers needed
+
+<span class="comment">// CRITICAL: do NOT distribute via zip files or .claude/skills/</span>
+<span class="comment">// You leak IP & lose payment leverage. Use a HOSTED RUNTIME</span>
+<span class="comment">// (Agent37, claudeskillsmarket.com, or roll your own).</span></pre>
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== TIPS / TRICKS / HACKS / BEST PRACTICES ============== -->
+<section id="tips">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-tag">The Edge</span>
+      <h2>Tips, tricks &amp; underground hacks.</h2>
+      <p class="lead">From people already running Routines in production. The boring rules win.</p>
+    </div>
+
+    <div class="tip-grid">
+      <div class="tip-card reveal">
+        <span class="tag">💡 Tip</span>
+        <h4>Pre-connect every connector.</h4>
+        <p>Before building a Routine, connect Slack, Gmail, GitHub, Drive, Notion in settings. Claude auto-picks based on your prompt — saves 10+ minutes per Routine.</p>
+      </div>
+      <div class="tip-card reveal">
+        <span class="tag">💡 Tip</span>
+        <h4>Always "Run now" before scheduling.</h4>
+        <p>Manual test surfaces 90% of bugs in 30 seconds. Don't trust a Routine you've never seen execute live.</p>
+      </div>
+      <div class="tip-card reveal">
+        <span class="tag">💡 Tip</span>
+        <h4>Use 1-hour prompt caching.</h4>
+        <p>Set <code>ENABLE_PROMPT_CACHING_1H=true</code> in v2.1.108+. Massive cost savings for Routines that re-use big context (style guides, brand kits).</p>
+      </div>
+
+      <div class="tip-card trick reveal">
+        <span class="tag">🎩 Trick</span>
+        <h4>Chain Routines with API triggers.</h4>
+        <p>Each Routine gets its own endpoint. Routine A finishes → POSTs to Routine B's endpoint. You just built a no-code agent network.</p>
+      </div>
+      <div class="tip-card trick reveal">
+        <span class="tag">🎩 Trick</span>
+        <h4>Use GitHub repo for "memory".</h4>
+        <p>Connect a repo to your Routine. Use a <code>/state.json</code> file as persistent memory across runs. Free, version-controlled, private.</p>
+      </div>
+      <div class="tip-card trick reveal">
+        <span class="tag">🎩 Trick</span>
+        <h4>Persona prompting boosts quality 30%+.</h4>
+        <p>Open every Routine prompt with: "You are my [role] for [audience]. Optimize for [outcome]." Generic prompts = generic output.</p>
+      </div>
+
+      <div class="tip-card hack reveal">
+        <span class="tag">⚡ Hack</span>
+        <h4>One Routine = one product.</h4>
+        <p>The fastest path to MRR: every Routine you build, ask "could a real human pay for this?" If yes → wrap with Stripe + landing page. Ship in a day.</p>
+      </div>
+      <div class="tip-card hack reveal">
+        <span class="tag">⚡ Hack</span>
+        <h4>Spike traffic with micro-influencers.</h4>
+        <p>Stormy AI playbook: pay 5 nano-influencers ($50–200 each) to demo your micro-tool. Initial spike signals to Google your asset is valuable → faster ranking.</p>
+      </div>
+      <div class="tip-card hack reveal">
+        <span class="tag">⚡ Hack</span>
+        <h4>Pinterest is the sleeping giant.</h4>
+        <p>Faceless tutorials on Pinterest get <strong>53% higher engagement</strong> with $8.40+ CPM. Render Remotion videos as Pinterest Idea Pins — almost no competition in 2026.</p>
+      </div>
+
+      <div class="tip-card best reveal">
+        <span class="tag">⭐ Best Practice</span>
+        <h4>Treat Claude like a junior employee.</h4>
+        <p>"I treated Claude like a junior employee. Not a magic brain. Not a startup-idea generator. A worker." Specific tasks → specific outputs → reliable revenue.</p>
+      </div>
+      <div class="tip-card best reveal">
+        <span class="tag">⭐ Best Practice</span>
+        <h4>Ship before you optimize.</h4>
+        <p>$15K in 30 days came from shipping 5 tools, NOT from polishing one. Volume beats perfection until you find what people pay for.</p>
+      </div>
+      <div class="tip-card best reveal">
+        <span class="tag">⭐ Best Practice</span>
+        <h4>Pick boring B2B niches.</h4>
+        <p>Compliance, payroll, real estate, legal, accounting — boring = high willingness to pay. The "AI for X" play in dull verticals dwarfs consumer AI.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== THINGS TO AVOID ============== -->
+<section id="avoid">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-tag">Don't Do This</span>
+      <h2>The graveyard — things to avoid.</h2>
+      <p class="lead">Every mistake here was paid for by someone else. Don't double-pay it.</p>
+    </div>
+
+    <div class="tip-grid">
+      <div class="tip-card avoid reveal">
+        <span class="tag">⚠️ Avoid</span>
+        <h4>Don't sell .zip files of your Skill.</h4>
+        <p>The moment a customer downloads, your IP is gone. Always use hosted runtime (Agent37, your own infra). Subscription &gt; one-time-purchase 10×.</p>
+      </div>
+      <div class="tip-card avoid reveal">
+        <span class="tag">⚠️ Avoid</span>
+        <h4>Don't spam Reddit for MRR.</h4>
+        <p>"You kill your organic growth before it even starts." (IndieHackers, 2026). Build in public on X/LinkedIn instead. Reddit auto-bans new accounts pushing links.</p>
+      </div>
+      <div class="tip-card avoid reveal">
+        <span class="tag">⚠️ Avoid</span>
+        <h4>Don't build "AI for everyone".</h4>
+        <p>Generic horizontal tools die. Pick ONE persona, ONE use case, ONE pricing tier — at least until $5K MRR.</p>
+      </div>
+      <div class="tip-card avoid reveal">
+        <span class="tag">⚠️ Avoid</span>
+        <h4>Don't run Routines on personal API keys without limits.</h4>
+        <p>A bad loop = $500 burn before you notice. Set hard spend caps in Anthropic console + alerts at 50%/80% of budget.</p>
+      </div>
+      <div class="tip-card avoid reveal">
+        <span class="tag">⚠️ Avoid</span>
+        <h4>Don't put credentials in Routine prompts.</h4>
+        <p>Use connector OAuth. Never paste API keys/passwords into the prompt body. Routines log everything for debugging — assume prompts are not secret.</p>
+      </div>
+      <div class="tip-card avoid reveal">
+        <span class="tag">⚠️ Avoid</span>
+        <h4>Don't expect overnight passive income.</h4>
+        <p>"I worked 12-hour days for 30 days to make $15K." — real builder. Routines automate execution; they don't automate <em>finding</em> what people buy. That's still you.</p>
+      </div>
+      <div class="tip-card avoid reveal">
+        <span class="tag">⚠️ Avoid</span>
+        <h4>Don't ignore YouTube's monetization wall.</h4>
+        <p>1K subs + 4K watch hours required. Faceless channels need ~39% more uploads to get there. Plan for 3–6 months of unmonetized output.</p>
+      </div>
+      <div class="tip-card avoid reveal">
+        <span class="tag">⚠️ Avoid</span>
+        <h4>Don't auto-upload garbage.</h4>
+        <p>YouTube's 2026 spam policies kill channels that mass-upload AI videos with no editorial value. Add genuine research, unique angles, original commentary.</p>
+      </div>
+      <div class="tip-card avoid reveal">
+        <span class="tag">⚠️ Avoid</span>
+        <h4>Don't skip the manual test.</h4>
+        <p>Most "Routine fails silently" stories trace back to no manual run. Every Routine: <strong>build → "Run now" → inspect output → THEN schedule.</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== CASE STUDIES ============== -->
+<section id="cases">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-tag">Receipts</span>
+      <h2>Real revenue case studies.</h2>
+      <p class="lead">Public reports from builders running these stacks today. Numbers verified at time of writing.</p>
+    </div>
+
+    <div class="case-grid">
+
+      <div class="case-card reveal">
+        <div class="case-revenue">$138K–$388K</div>
+        <h3>Daily Dose of Internet</h3>
+        <p class="summary">Faceless news-aggregation YouTube channel. Per-month revenue range from public estimates. Proves the ceiling for the format. Routines + Remotion lower the production cost to near zero.</p>
+        <div class="stack">
+          <span class="stack-tag">Faceless YT</span><span class="stack-tag">Aggregation</span><span class="stack-tag">Daily Cadence</span>
+        </div>
+      </div>
+
+      <div class="case-card reveal">
+        <div class="case-revenue">~$80K/mo</div>
+        <h3>Fern (3D Crime Documentaries)</h3>
+        <p class="summary">Faceless 3D-animated long-form. Hits the $20–$40 RPM ceiling for animation niches. With Remotion you can replicate the visual style at a fraction of the cost.</p>
+        <div class="stack">
+          <span class="stack-tag">3D Animation</span><span class="stack-tag">Long-form</span><span class="stack-tag">High RPM</span>
+        </div>
+      </div>
+
+      <div class="case-card reveal">
+        <div class="case-revenue">$15K in 30 days</div>
+        <h3>5 Profitable AI Tools (Solo Builder)</h3>
+        <p class="summary">Builder shipped 5 small AI tools using Claude Code. "Why Claude Code handles Spring Boot microservices better than Cursor" — speed of iteration was the unfair advantage.</p>
+        <div class="stack">
+          <span class="stack-tag">Micro-SaaS</span><span class="stack-tag">Ship Fast</span><span class="stack-tag">Claude Code</span>
+        </div>
+      </div>
+
+      <div class="case-card reveal">
+        <div class="case-revenue">$300/mo replaced</div>
+        <h3>Skills replacing SaaS subscriptions</h3>
+        <p class="summary">"I replaced $300/month in SaaS tools last Tuesday night. But not with another app — with a conversation." Tyler Germain on LinkedIn — proves the disruption pressure on existing SaaS pricing.</p>
+        <div class="stack">
+          <span class="stack-tag">Claude Skills</span><span class="stack-tag">SaaS Disruption</span>
+        </div>
+      </div>
+
+      <div class="case-card reveal">
+        <div class="case-revenue">$273/day</div>
+        <h3>Growth Asset Directory Playbook</h3>
+        <p class="summary">Stormy AI's documented playbook. Lightweight high-utility tools (calculators, generators, niche search) deployed to Vercel. Monetized via Stripe + affiliate. ~20 min/week maintenance once deployed.</p>
+        <div class="stack">
+          <span class="stack-tag">Directories</span><span class="stack-tag">SEO</span><span class="stack-tag">Stripe</span>
+        </div>
+      </div>
+
+      <div class="case-card reveal">
+        <div class="case-revenue">$20 build cost</div>
+        <h3>Useful SaaS in 4 hours</h3>
+        <p class="summary">Public Medium write-up: a useful SaaS shipped in 4 hours with $20 of Claude Code credits + ~$30/mo tooling. The cost floor of building has collapsed.</p>
+        <div class="stack">
+          <span class="stack-tag">4-hour MVP</span><span class="stack-tag">$20 build</span><span class="stack-tag">Vercel</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============== INCOME CALCULATOR ============== -->
+<section id="calc">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-tag">Reality Check</span>
+      <h2>Your income calculator.</h2>
+      <p class="lead">Stress-test a Routine-powered business before you start. Be honest with the inputs.</p>
+    </div>
+
+    <div class="calc-widget reveal">
+      <div class="calc-row">
+        <label>Number of micro-products / channels:</label>
+        <input type="number" id="c-products" value="3" min="1" max="50" />
+      </div>
+      <div class="calc-row">
+        <label>Avg paying customers per product / mo:</label>
+        <input type="number" id="c-customers" value="40" min="0" />
+      </div>
+      <div class="calc-row">
+        <label>Avg price per customer ($/mo):</label>
+        <input type="number" id="c-price" value="19" min="1" />
+      </div>
+      <div class="calc-row">
+        <label>YouTube views / mo (across faceless channels):</label>
+        <input type="number" id="c-views" value="200000" min="0" />
+      </div>
+      <div class="calc-row">
+        <label>Avg RPM ($ per 1,000 views):</label>
+        <input type="number" id="c-rpm" value="6" min="0" step="0.1" />
+      </div>
+      <div class="calc-row">
+        <label>Monthly Anthropic + tooling cost ($):</label>
+        <input type="number" id="c-cost" value="180" min="0" />
+      </div>
+
+      <div class="calc-result">
+        <div style="color:#a0a0b8;font-size:.85rem;letter-spacing:1px;text-transform:uppercase">Projected Net MRR</div>
+        <div class="calc-amount" id="c-mrr">$0</div>
+        <div class="calc-period" id="c-arr">≈ $0 ARR</div>
+        <div style="margin-top:18px;font-size:.85rem;color:#a0a0b8" id="c-breakdown">—</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== FAQ ============== -->
+<section id="faq">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-tag">FAQ</span>
+      <h2>Questions everyone asks.</h2>
+    </div>
+
+    <div class="faq">
+      <div class="faq-item"><div class="faq-q">What exactly is a Claude Code Routine? <span class="faq-icon">+</span></div>
+        <div class="faq-a"><p>A saved configuration (a prompt, a connected GitHub repo, and your connected tools like Slack/Gmail/Drive) that runs autonomously on Anthropic's cloud — not on your machine. Triggered by schedules (daily 9 AM), API calls (custom endpoint), or GitHub events (commit, PR, issue). It persists across sessions, so it can do real work while your laptop is closed.</p></div>
+      </div>
+
+      <div class="faq-item"><div class="faq-q">Do I need to be a developer? <span class="faq-icon">+</span></div>
+        <div class="faq-a"><p>For Routines themselves — no. They're prompt-based. For Remotion video automation — basic Node.js comfort helps, but Claude Code writes the React code for you. For a SaaS payment layer — you'll either learn Stripe Checkout (4-hour task with Claude) or use a no-code wrapper like Lemon Squeezy or Gumroad.</p></div>
+      </div>
+
+      <div class="faq-item"><div class="faq-q">What does this actually cost to run? <span class="faq-icon">+</span></div>
+        <div class="faq-a"><p>Minimum viable stack: Claude Pro/Code subscription (~$20–$100/mo depending on plan) + Vercel (free tier) + Stripe (free, takes 2.9%) + a domain ($12/yr). With Routines running 5–10 times/day on small prompts, expect $30–$150/mo in API/credit usage. Remotion is open source and free. ElevenLabs voices start at $5/mo. Realistic month-1 spend: <strong>$80–$200</strong>.</p></div>
+      </div>
+
+      <div class="faq-item"><div class="faq-q">Is this really passive income? <span class="faq-icon">+</span></div>
+        <div class="faq-a"><p>The execution layer is passive — Routines do the work 24/7. The strategic layer is not. You'll spend real hours finding what people pay for, refining prompts, watching analytics, fixing things when they break. After ~3 months of work, you can hit a state where maintenance is 20–30 min/week. That's the closest thing to "passive" that exists.</p></div>
+      </div>
+
+      <div class="faq-item"><div class="faq-q">How fast can I realistically get to first revenue? <span class="faq-icon">+</span></div>
+        <div class="faq-a"><p>Fastest documented path: 4 hours for a paying micro-SaaS (someone shipped a useful one for $20 in Claude credits). More common: 2–4 weeks to first $1, then exponential after the first product validates. YouTube monetization is slower — plan 3–6 months to YPP eligibility because faceless channels need ~39% more uploads.</p></div>
+      </div>
+
+      <div class="faq-item"><div class="faq-q">Can I really automate a faceless YouTube channel end-to-end? <span class="faq-icon">+</span></div>
+        <div class="faq-a"><p>Yes — and creators are doing it right now. The pipeline: Routine for research → Claude writes script → ElevenLabs voice → Remotion renders MP4 → YouTube Data API uploads + schedules. The catch: YouTube's 2026 enforcement bans low-effort AI mass-upload channels. Add real editorial input (your unique angle, hand-picked stories) so you survive policy reviews.</p></div>
+      </div>
+
+      <div class="faq-item"><div class="faq-q">What's the difference between a Skill and a Routine? <span class="faq-icon">+</span></div>
+        <div class="faq-a"><p>A <strong>Skill</strong> is a packaged capability Claude can call — like "generate a contract" or "render a Remotion video." A <strong>Routine</strong> is a scheduled/triggered job that may use one or more Skills. Skills are sellable products (you can host on Agent37 with a Stripe paywall). Routines are how YOU run YOUR business on autopilot.</p></div>
+      </div>
+
+      <div class="faq-item"><div class="faq-q">What's the safest, lowest-risk first project? <span class="faq-icon">+</span></div>
+        <div class="faq-a"><p>The "Daily Niche Digest" Routine into a Beehiiv newsletter. Zero infrastructure, no payments to set up initially, free for subscribers. Once you hit ~200 subscribers, add a paid tier ($5/mo). It's the cheapest, lowest-stress way to learn the entire stack and hit first MRR within 60 days.</p></div>
+      </div>
+
+      <div class="faq-item"><div class="faq-q">Can I sell Claude Skills without giving away the source? <span class="faq-icon">+</span></div>
+        <div class="faq-a"><p>Yes — and you should. Use a hosted runtime like Agent37 or claudeskillsmarket.com, or roll your own with a thin API wrapper. Customers send inputs through your API, your server runs the Skill against Anthropic, you return outputs. They never see the prompt or skill files. Charge subscription, credits, or enterprise license.</p></div>
+      </div>
+
+      <div class="faq-item"><div class="faq-q">What's the #1 reason people fail at this? <span class="faq-icon">+</span></div>
+        <div class="faq-a"><p>Building tools nobody wanted, then blaming "AI doesn't pay." The most-quoted advice from 2026: "AI doesn't make money. Solving people's problems makes money." Spend the first 2 weeks talking to your target customer, not building. Validate willingness to pay BEFORE you write a single Routine.</p></div>
+      </div>
+
+      <div class="faq-item"><div class="faq-q">Is the Routines feature stable enough for production? <span class="faq-icon">+</span></div>
+        <div class="faq-a"><p>It's officially in <strong>research preview</strong> as of April 14, 2026. That means: usable today, occasional bumps, and Anthropic may change pricing/limits. Build with redundancy: log every Routine output to your own DB or repo, so if something breaks you can replay. Don't bet a $50K/mo business on a single Routine without backups.</p></div>
+      </div>
+
+      <div class="faq-item"><div class="faq-q">What other tools should I learn alongside this? <span class="faq-icon">+</span></div>
+        <div class="faq-a"><p>Stripe (payments), Vercel (deployment), Beehiiv (newsletters), ElevenLabs (voice), YouTube Data API (uploads), Notion (state/CRM), Slack (alerts), and one analytics tool (Plausible or Posthog). Optionally: Make.com or n8n if you need to glue Routines to non-supported services.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== RESOURCES ============== -->
+<section id="resources">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-tag">Sources &amp; Further Reading</span>
+      <h2>Original research &amp; documentation.</h2>
+      <p class="lead">Every claim above traces back to one of these. Bookmark the official docs.</p>
+    </div>
+
+    <div class="resource-grid">
+      <a class="resource-card" href="https://www.remotion.dev/docs/ai/claude-code" target="_blank" rel="noopener">
+        <div class="res-type">Official Docs</div><h4>Remotion × Claude Code</h4>
+        <p>Official setup steps, recommended template settings, and the create-video command.</p>
+      </a>
+      <a class="resource-card" href="https://aiblewmymind.substack.com/p/claude-code-routines-tutorial" target="_blank" rel="noopener">
+        <div class="res-type">Tutorial</div><h4>Claude Code Routines: No-Code Way</h4>
+        <p>Step-by-step build, 100 routine ideas across 10 work domains.</p>
+      </a>
+      <a class="resource-card" href="https://stormy.ai/blog/passive-income-business-ideas-claude-code-directory" target="_blank" rel="noopener">
+        <div class="res-type">Playbook</div><h4>$273/day Growth Asset Playbook</h4>
+        <p>Directory-business model, distribution via micro-influencers, monetization stack.</p>
+      </a>
+      <a class="resource-card" href="https://www.agent37.com/blog/monetize-claude-code-skills" target="_blank" rel="noopener">
+        <div class="res-type">Strategy</div><h4>Monetize Claude Skills as SaaS</h4>
+        <p>Three pricing models, hosted-runtime distribution, IP protection.</p>
+      </a>
+      <a class="resource-card" href="https://medium.com/@sangam.n.pandey/claude-code-routines-the-desktop-redesign-that-changes-agentic-workflows-556f1c931100" target="_blank" rel="noopener">
+        <div class="res-type">Deep Dive</div><h4>Routines &amp; Desktop Redesign</h4>
+        <p>What changed April 14, 2026 — multi-session, prompt caching, terminal upgrade.</p>
+      </a>
+      <a class="resource-card" href="https://autofaceless.ai/blog/faceless-content-creator-statistics-2026" target="_blank" rel="noopener">
+        <div class="res-type">Data</div><h4>Faceless Creator Statistics 2026</h4>
+        <p>RPM by niche, top earners, monetization-threshold timelines.</p>
+      </a>
+      <a class="resource-card" href="https://medium.com/write-a-catalyst/i-built-17-claude-skills-that-actually-make-money-fe58cc4ad37c" target="_blank" rel="noopener">
+        <div class="res-type">Case Study</div><h4>17 Claude Skills That Make Money</h4>
+        <p>Real, boring, repeatable skills people pay for. Treat Claude as junior employee.</p>
+      </a>
+      <a class="resource-card" href="https://juliangoldie.com/remotion-claude-integration/" target="_blank" rel="noopener">
+        <div class="res-type">Walkthrough</div><h4>Remotion + Claude Integration</h4>
+        <p>Workflow examples, monetization angles, scaling tips for video production.</p>
+      </a>
+      <a class="resource-card" href="https://www.claudeskillsmarket.com/" target="_blank" rel="noopener">
+        <div class="res-type">Marketplace</div><h4>Claude Skills Market</h4>
+        <p>Independent skills marketplace for SMB &amp; agencies — alternative to Anthropic's enterprise marketplace.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============== FOOTER ============== -->
+<footer>
+  <div class="container">
+    <p><span class="logo">Routine.Money</span></p>
+    <p>Built as a single-file HTML/CSS/JS website · 2026</p>
+    <p style="margin-top:18px">Got a Routine making real money? Share it — let's update the playbook together.</p>
+    <p class="disclaim">⚠️ Disclaimer: Income figures cited are public reports from third parties and represent best-case outcomes. Most builders never reach these numbers. Treat all dollar amounts as upper-bound possibilities, not promises. This guide is informational; do your own due diligence before investing time or money.</p>
+  </div>
+</footer>
+
+<!-- ============== JAVASCRIPT ============== -->
+<script>
+/* ----------- Mobile nav toggle ----------- */
+const navToggle = document.querySelector('.nav-toggle');
+const navLinks = document.querySelector('.nav-links');
+navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+navLinks.addEventListener('click', e => { if (e.target.tagName === 'A') navLinks.classList.remove('open'); });
+
+/* ----------- Reveal-on-scroll ----------- */
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(en => {
+    if (en.isIntersecting) {
+      en.target.classList.add('in');
+      io.unobserve(en.target);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* ----------- Tabs ----------- */
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const tab = btn.dataset.tab;
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(tab).classList.add('active');
+  });
+});
+
+/* ----------- Copy code ----------- */
+function copyCode(btn){
+  const block = btn.closest('.code-block');
+  const text = block.querySelector('pre').innerText;
+  navigator.clipboard.writeText(text).then(()=>{
+    const orig = btn.innerText;
+    btn.innerText = '✓ Copied!';
+    btn.style.background = '#3ef590';
+    btn.style.color = '#0a0a0f';
+    setTimeout(()=>{
+      btn.innerText = orig;
+      btn.style.background = '';
+      btn.style.color = '';
+    }, 1600);
+  });
+}
+
+/* ----------- FAQ accordion ----------- */
+document.querySelectorAll('.faq-q').forEach(q => {
+  q.addEventListener('click', () => {
+    const item = q.parentElement;
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  });
+});
+
+/* ----------- Income Calculator ----------- */
+const calcInputs = ['c-products','c-customers','c-price','c-views','c-rpm','c-cost'];
+function calcUpdate(){
+  const products  = +document.getElementById('c-products').value || 0;
+  const customers = +document.getElementById('c-customers').value || 0;
+  const price     = +document.getElementById('c-price').value || 0;
+  const views     = +document.getElementById('c-views').value || 0;
+  const rpm       = +document.getElementById('c-rpm').value || 0;
+  const cost      = +document.getElementById('c-cost').value || 0;
+
+  const subRev    = products * customers * price;
+  const ytRev     = (views / 1000) * rpm;
+  const grossMRR  = subRev + ytRev;
+  const netMRR    = Math.max(grossMRR - cost, 0);
+  const arr       = netMRR * 12;
+
+  document.getElementById('c-mrr').textContent  = '$' + netMRR.toLocaleString(undefined,{maximumFractionDigits:0});
+  document.getElementById('c-arr').textContent  = '≈ $' + arr.toLocaleString(undefined,{maximumFractionDigits:0}) + ' ARR';
+  document.getElementById('c-breakdown').innerHTML =
+    `Subscriptions: <strong>$${subRev.toLocaleString()}</strong> · YouTube: <strong>$${ytRev.toLocaleString(undefined,{maximumFractionDigits:0})}</strong> · Costs: <strong>$${cost.toLocaleString()}</strong>`;
+}
+calcInputs.forEach(id => document.getElementById(id).addEventListener('input', calcUpdate));
+calcUpdate();
+
+/* ----------- Smooth nav active highlight ----------- */
+const sections = document.querySelectorAll('section[id], header[class="hero"]');
+const linkMap = {};
+document.querySelectorAll('.nav-links a').forEach(a => {
+  const id = a.getAttribute('href').slice(1);
+  linkMap[id] = a;
+});
+window.addEventListener('scroll', () => {
+  let current = '';
+  document.querySelectorAll('section[id]').forEach(s => {
+    const top = s.offsetTop - 120;
+    if (window.scrollY >= top) current = s.id;
+  });
+  Object.values(linkMap).forEach(a => a.style.color = '');
+  if (current && linkMap[current]) linkMap[current].style.color = '#ff7a59';
+});
+</script>
+</body>
+</html>
